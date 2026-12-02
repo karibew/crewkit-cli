@@ -230,9 +230,11 @@ To disable background auto-update entirely: `CREWKIT_NO_AUTO_UPDATE=1`.
 
 ### `401 Unauthorized`
 
-**Cause**: Invalid or expired token (or a stale `CREWKIT_TOKEN` env var)
+**Cause**: Invalid or expired credentials.
 
-**Fix**: `crewkit auth logout && crewkit auth login`
+**Fix (stored login)**: `crewkit auth logout && crewkit auth login`
+
+**Fix (`CREWKIT_TOKEN`)**: Restart the process with a fresh token. Since CLI 0.9.31, a session started with `CREWKIT_TOKEN` never signs in or renews credentials inline.
 
 ### `404 Not Found`
 
