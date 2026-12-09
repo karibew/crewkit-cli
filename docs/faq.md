@@ -65,14 +65,23 @@ is the product.
 
 - **OS**: macOS (Apple Silicon), Linux (x64), or Windows (x64) via WSL —
   native Windows builds are paused
-- **Claude Code**: installed and on your PATH
+- **Claude Code** or **Antigravity CLI**: installed and on your PATH.
+  `crewkit code` launches the first, `crewkit agy` the second
 - **Node.js 18+**: only if you install via npm — the CLI itself is a native
   binary with no runtime dependency
 
 ### Can I use crewkit without Claude Code?
 
-No, crewkit requires Claude Code to function. It manages agents that run
-within Claude Code.
+Yes, in two ways:
+
+- **Antigravity CLI**: `crewkit agy` starts native `agy` with crewkit
+  observing alongside, the same way `crewkit code` does for Claude Code.
+- **Codex, Cursor and other MCP-capable agents**: `crewkit mcp serve` gives
+  them your project memory and conventions. crewkit does not observe their
+  sessions.
+
+The synced agent configurations (`.claude/agents/`) and the
+code-intelligence plugin are for Claude Code.
 
 ### How do I update crewkit?
 

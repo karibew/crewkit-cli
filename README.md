@@ -8,7 +8,7 @@
 
 crewkit is the institutional memory and governance layer for AI-assisted engineering. It gives Claude Code your team's context — decisions, docs, prior sessions, conventions — enforces your standards in every session, and attributes cost and quality to the exact agent version that ran.
 
-<!-- TODO: Add demo GIF -->
+It also observes Antigravity CLI sessions ([`crewkit agy`](#antigravity-cli)), and its MCP server gives Codex, Cursor and any other MCP-capable agent the same project memory and conventions ([Integrations](https://crewkit.io/integrations)).
 
 ## Install
 
@@ -59,6 +59,9 @@ crewkit code
 
 That's it. Your team's agent configurations are now synced to `.claude/agents/` and ready to use.
 
+Working in Antigravity CLI instead? `crewkit agy` starts native `agy` with
+crewkit observing alongside — see [Antigravity CLI](#antigravity-cli).
+
 ## Features
 
 ### Shared Agent Configurations
@@ -98,6 +101,7 @@ Every coding session is tracked for analysis. See which agents perform best, ide
 |---------|-------------|
 | `crewkit` | Start a coding session with your team's agents (flagless with piped output: the setup overview) |
 | `crewkit code` | Start coding session with synced agents |
+| `crewkit agy` | Start a coding session in Antigravity CLI (`agy`), with crewkit observing |
 | `crewkit tui` | The same session inside crewkit's terminal interface (live sidebar) |
 | `crewkit status` | Setup overview (auth, org, project, agents) |
 | `crewkit auth login` | Connect your account |
@@ -119,17 +123,51 @@ Every coding session is tracked for analysis. See which agents perform best, ide
 | `crewkit blueprint <subcommand>` | AI-powered project planning (create, list, show, tasks, ...) |
 | `crewkit sidecar` | Alias of `crewkit code` — the same session under a second name; `status` / `stop` manage this directory's background observers |
 | `crewkit members <subcommand>` | Manage organization members (list, invite, update, remove) |
-| `crewkit usage` | Show usage and cost summary |
+| `crewkit usage` | See what usage data your organization collects from this machine |
 | `crewkit save-state` | Manage saved working states (`ls`, `show`, `rm`) |
+| `crewkit work <subcommand>` | Work items and their worktrees, in a workspace |
+| `crewkit link <subcommand>` | Link your own sessions so their agents can message each other |
+| `crewkit device <subcommand>` | This device's signing key, and your enrolled devices |
+| `crewkit audit <subcommand>` | Your organization's session link audit key (admins) |
+| `crewkit attention <value>` | Set your session's attention: `live`, `interactive` or `away` |
+| `crewkit config <get\|set>` | This machine's crewkit settings |
+| `crewkit aup` | Read and accept the acceptable use policy |
 | `crewkit completions <shell>` | Generate shell completions |
 | `crewkit update` | Update crewkit to the latest version |
 | `crewkit feedback <msg>` | Send feedback |
 | `crewkit lsp <subcommand>` | Code intelligence (LSP) for Claude Code |
 | `crewkit lsp doctor` | Diagnose the LSP setup (`--json` for scripting) |
 | `crewkit mcp serve` | Stdio MCP server exposing crewkit's institutional memory |
+| `crewkit notetaker <subcommand>` | Install, update, check and start the Notetaker on macOS |
 | `crewkit whoami` | Show current user |
 
-Run `crewkit --help` for full command reference.
+Run `crewkit --help` for the full list, or read the
+[CLI reference](https://crewkit.io/docs/cli).
+
+## Antigravity CLI
+
+`crewkit agy` starts an observed coding session with Antigravity CLI (`agy`):
+
+```bash
+crewkit agy                           # Native agy, crewkit observing alongside
+crewkit agy --prompt "Fix the bug"    # Headless one-shot
+crewkit agy -c                        # Continue most recent agy conversation
+crewkit agy --resume <id>             # Resume specific agy conversation
+crewkit agy status                    # Show observer state for this project
+crewkit agy stop                      # Stop the observer in this terminal
+```
+
+It runs the same observer as `crewkit code`, adapted for Antigravity CLI:
+hooks, the institutional-memory MCP tools, project context at session start,
+live transcript capture and the statusline. Antigravity CLI (`agy`) must be
+installed and on your `PATH`.
+
+It installs a local `crewkit` plugin for `agy`, which stays installed after
+the session ends, so every `agy` on the machine loads it. Outside
+`crewkit agy`, the plugin's hooks pass every event straight through: they
+start no crewkit process, and tool calls run under `agy`'s own permission
+rules. Details are in the
+[CLI reference](https://crewkit.io/docs/cli#crewkit-agy).
 
 ## Code Intelligence (LSP)
 
@@ -174,7 +212,15 @@ institutional memory:
 | `find_prior_work` | Past conversations where the team already solved something similar |
 | `get_active_work` | Who's working on what in this project right now |
 | `get_conventions` | Playbook conventions for the project's tech stack |
+| `get_lessons` | The team Lessons relevant to what the agent is about to do. Served only when crewkit has turned Lessons on for your organization |
 | `get_blueprint_state` | Active Blueprint progress and your assigned tasks |
+| `save_state` | Save a session handoff as your rolling personal save state |
+| `load_state` | Load a save state: your personal handoff, or the most recent team digest |
+| `share_update` | Broadcast a short, milestone-level update so teammates' sessions can avoid overlapping work |
+| `add_note` | Write one durable note into project memory: a decision and its rationale, a constraint, a hard-won finding |
+
+The session link and Asks tools, and each tool's arguments, are in the
+[MCP server docs](https://crewkit.io/docs/mcp).
 
 **Automatic:** sessions launched via `crewkit code` register the server
 automatically (a generated `--mcp-config` pointing back at the crewkit

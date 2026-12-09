@@ -65,21 +65,21 @@ Help other users:
 
 **Good bug report:**
 ```
-Title: "crewkit code fails with ENOENT on Windows"
+Title: "crewkit code fails with ENOENT on Ubuntu 24.04"
 
 Description:
-When running `crewkit code` on Windows 11, I get:
+When running `crewkit code` on Ubuntu 24.04, I get:
 
 Error: ENOENT: no such file or directory
 
 Steps to reproduce:
-1. Install crewkit 0.3.3 (via choco)
+1. Install crewkit 0.9.33 (via npm)
 2. Run crewkit init
 3. Run crewkit code
 
 Environment:
-- OS: Windows 11
-- CLI: crewkit 0.3.3 (choco install)
+- OS: Ubuntu 24.04 (x64)
+- CLI: crewkit 0.9.33 (npm install)
 
 Expected: Claude Code should launch
 Actual: ENOENT error

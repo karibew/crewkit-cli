@@ -28,7 +28,7 @@ body:
     attributes:
       label: CLI Version
       description: Run `crewkit --version` to get this
-      placeholder: "@crewkit/cli/0.1.4 darwin-arm64 node-v22.7.0"
+      placeholder: "crewkit 0.9.33"
     validations:
       required: true
 
@@ -38,11 +38,10 @@ body:
       label: Operating System
       description: What OS are you running?
       options:
-        - macOS (Intel)
         - macOS (Apple Silicon)
-        - Windows 10/11
         - Linux (Ubuntu/Debian)
         - Linux (Other)
+        - Windows (WSL)
         - Other
     validations:
       required: true
@@ -51,10 +50,10 @@ body:
     id: node-version
     attributes:
       label: Node.js Version
-      description: Run `node --version`
+      description: Only if you installed through npm. Run `node --version`
       placeholder: "v22.7.0"
     validations:
-      required: true
+      required: false
 
   - type: textarea
     id: description
@@ -71,7 +70,7 @@ body:
       label: Steps to Reproduce
       description: How can we reproduce this issue?
       placeholder: |
-        1. Install @crewkit/cli@0.1.4
+        1. Install crewkit 0.9.33
         2. Run `crewkit init`
         3. Run `crewkit code`
         4. See error
