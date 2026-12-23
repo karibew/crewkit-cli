@@ -122,7 +122,6 @@ Every coding session is tracked for analysis. See which agents perform best, ide
 | `crewkit sessions import` | Import historical sessions from JSONL |
 | `crewkit blueprint <subcommand>` | AI-powered project planning (create, list, show, tasks, ...) |
 | `crewkit sidecar` | Alias of `crewkit code` — the same session under a second name; `status` / `stop` manage this directory's background observers |
-| `crewkit members <subcommand>` | Manage organization members (list, invite, update, remove) |
 | `crewkit usage` | See what usage data your organization collects from this machine |
 | `crewkit save-state` | Manage saved working states (`ls`, `show`, `rm`) |
 | `crewkit work <subcommand>` | Work items and their worktrees, in a workspace |
