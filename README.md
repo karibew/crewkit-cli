@@ -323,6 +323,10 @@ compliance regimes like Quebec's Law 25:
 - **Signed releases**: binaries are signed and checksummed; the auto-updater
   verifies signatures against keys compiled into the CLI and halts on any
   mismatch. The install script verifies SHA256 checksums.
+- **Update check**: one unauthenticated request to GitHub's public release
+  list, at session start and at most hourly while a session is open, with your
+  IP address and the crewkit version. Turn it off with
+  `CREWKIT_NO_AUTO_UPDATE=1`. `crewkit update` makes the same request.
 - **Crash reporting**: error reports go to Sentry by default; disable with
   `CREWKIT_NO_TELEMETRY=1` (or the standard `DO_NOT_TRACK=1`).
 

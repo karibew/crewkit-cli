@@ -153,14 +153,18 @@ crewkit completions powershell | Out-String | Invoke-Expression
 For binaries installed via curl/install script, crewkit keeps itself current:
 on startup it checks for a new release (at most hourly), verifies the release
 signature against keys built into the CLI, and installs it in the background.
-The update takes effect on the next invocation.
+The update takes effect on the next invocation. A session that stays open also
+checks, at most once an hour, and only shows the new version in its status line;
+it never installs.
 
 ```bash
 crewkit update --check   # See if an update is available
 crewkit update           # Update now
 ```
 
-To disable background auto-update, set `CREWKIT_NO_AUTO_UPDATE=1`.
+To disable background auto-update and these checks, set
+`CREWKIT_NO_AUTO_UPDATE=1`. A session that is already open reads it only when it
+starts, so restart it.
 
 ### Package-manager installs
 
